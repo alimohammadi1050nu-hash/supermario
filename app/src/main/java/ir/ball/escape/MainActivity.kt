@@ -33,6 +33,7 @@ private class BallEscapeView(context: Context) : View(context) {
     private var score = 0
     private var started = false
     private var paused = false
+    private var pauseTouchStarted = false
     private var gameOver = false
     private var playerX = 0f
     private var playerY = 0f
@@ -238,6 +239,7 @@ private class BallEscapeView(context: Context) : View(context) {
                 if (started && !paused && !gameOver) {
                     if (event.action == MotionEvent.ACTION_DOWN && x > w - 60f && y in 70f..125f) {
                         paused = true
+                        pauseTouchStarted = true
                         lastFrame = 0L
                         invalidate()
                     } else {
@@ -250,6 +252,8 @@ private class BallEscapeView(context: Context) : View(context) {
             MotionEvent.ACTION_UP -> {
                 if (!started && !paused) {
                     startNewGame()
+                } else if (paused && pauseTouchStarted) {
+                    pauseTouchStarted = false
                 } else if (paused) {
                     paused = false
                     lastFrame = 0L
